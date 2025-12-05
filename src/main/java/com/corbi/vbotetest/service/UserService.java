@@ -81,7 +81,9 @@ public class UserService {
 
     public List<User> getAllUsers(Optional<Boolean> isBlocked, Optional<String> role) {
 
-        Specification<User> spec = Specification.where((Specification<User>) null);
+        Specification<User> spec = Specification.where(
+                (root, query, criteriaBuilder) -> criteriaBuilder.isTrue(criteriaBuilder.literal(true))
+        );
 
         if (isBlocked.isPresent()) {
             spec = spec.and(isBlocked(isBlocked.get()));

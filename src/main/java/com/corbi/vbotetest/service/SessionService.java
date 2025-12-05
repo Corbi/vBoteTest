@@ -89,4 +89,15 @@ public class SessionService {
         return sessionRepository.findAllByUser_IdAndActiveIsTrue(userId);
     }
 
+    public Session findByToken(String token) {
+        Session session = sessionRepository.findByToken(token)
+                .orElseThrow(() -> new SessionNotFoundException("Token inválido o expirado."));
+
+        if (!session.isActive()) {
+            throw new SessionNotFoundException("Sesión cerrada.");
+        }
+
+        return session;
+    }
+
 }
